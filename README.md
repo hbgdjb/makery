@@ -108,6 +108,7 @@ DshRuntimeService
 ## 文档
 
 - [项目介绍](research/project-introduction.md)
+- [1.3.0 → 1.8.0 更新摘要](research/release-notes-1.3.0-1.8.0.md)
 - [工程文档索引](research/topic-index.md)
 - [安全审计（2026-11-30）](research/security/agent-audit-20261130/report.md)
 - [后台冻结调研](research/case-studies/android-local-agent-freeze.md)

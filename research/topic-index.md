@@ -9,6 +9,7 @@
 | 主题 | 文档 |
 |---|---|
 | 项目定位、能力、架构、设计与版本历程 | [Project Introduction](project-introduction.md) |
+| 1.3.0 → 1.8.0 版本更新摘要 | [Release Notes](release-notes-1.3.0-1.8.0.md) |
 | 会话工作区、置顶归档与 HTML 预览 | [Session Management & HTML Preview](case-studies/session-management-and-html-preview.md) |
 | 官方实验性 bundle 在 Android 上的能力边界 | [Experimental Plugins on Android](case-studies/experimental-plugins-android.md) |
 | 学习模式的架构与 1.4.0–1.4.4 演进 | [Study Mode](case-studies/study-mode.md) |
