@@ -20,7 +20,7 @@
 | 最新版本、产物哈希、构建链、待办 | 根目录 `PROJECT-STATE.md` |
 | 逐版本构建记录 | 根目录 `CHANGELOG.md` |
 | 1.0.0–1.3.1 版本索引 | `docs/VERSION-HISTORY.md` |
-| 品牌、字体、图标与黑白 UI | [Project Introduction](project-introduction.md) §4 + `design/` |
+| 名称、字体、图标与黑白 UI | [Project Introduction](project-introduction.md) §4 + `design/` |
 
 ## 2. 技术专题
 
@@ -85,7 +85,7 @@
 | 圆角字体对比 | `design/圆角字体对比.html`、`.png` | Allo / 寒蝉 / Figtree / Nunito / Quicksand / Rubik |
 | 字体与许可 | `design/assets/` | 字体文件、OFL 许可与 `NOTICE.md` |
 
-品牌规范：
+名称规范：
 - 产品名 **MAKERY**，副标“你的手机 Agent 创作间”；启动器 `MAKERY` / `MAKERY 特别版`。
 - 英文字标 Allo ROND 100，wght 500–600，tracking -2%；中文回退寒蝉全圆体 v3.0。
 - 图标为环+核：108dp 画布，环外径 62dp、线宽 4.4dp、核 22dp、单个 32° 缺口位于右上 45°；黑白双色，无灰阶。

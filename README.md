@@ -116,6 +116,10 @@ DshRuntimeService
 - 逐版本改动：[`CHANGELOG.md`](CHANGELOG.md)
 - 1.0–1.3.1 版本索引：[`docs/VERSION-HISTORY.md`](docs/VERSION-HISTORY.md)
 
+## 社区讨论
+
+- [Help wanted：Android 后台冻结下的 Host 存活与 turn 恢复设计建议](https://github.com/hbgdjb/makery/issues/1)
+
 ## 安全与边界
 
 - 1.7.1 起，Android 非完全访问模式对 bash **fail-closed**；模型 Key 用 Keystore 加密，Agent 读取路径有 denylist；`web_fetch` 需审批且查询串脱敏。

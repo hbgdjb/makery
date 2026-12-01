@@ -29,7 +29,7 @@ Android 单 APK 内置真实 DSH Host `0.2.2-rc.1`：Flutter UI、Node 24、bash
 
 打包产物都不要覆盖旧的 `ai.deepseek.dsh.mobile` 包。
 
-> **当前构建状态（2026-12-01）**：app `1.8.0` / build `2026120108` / gateway `0.1.54` / runtime `android-96`。品牌从 DSHM / DSH Mobile 更名为 **MAKERY**（你的手机 Agent 创作间）：启动器、首页粒子字、About、抽屉页脚、通知渠道、运行时状态与错误文案统一为 MAKERY / 本机 Agent；About 保留「基于 DSH 内核深度改造」与内核版本署名。包名 `com.dshmobile.dsh_mobile`（特别版 `.special`）与数据/会话目录不变，覆盖安装保留数据；构建产物前缀改为 `makery-*`。0105 的「切换已保存 Key 仍 401」修复与 0106 的 P2/P1 仍在：重启分支清托管凭据、启动环境自愈与启动对账、撤销 Key 强制重启、Key 状态按 `preset|api|baseURL` 隔离、401 中文提示。x64 `zcode_test` 安装 0108 后首页 MAKERY 粒子字正常，运行时未重新解压；arm64 已构建，真机待验。1.7.4 的长消息分段渲染、天翼AI 预设与 developer-role compat 仍在。
+> **当前构建状态（2026-12-01）**：app `1.8.0` / build `2026120108` / gateway `0.1.54` / runtime `android-96`。名称从 DSHM / DSH Mobile 更名为 **MAKERY**（你的手机 Agent 创作间）：启动器、首页粒子字、About、抽屉页脚、通知渠道、运行时状态与错误文案统一为 MAKERY / 本机 Agent；About 保留「基于 DSH 内核深度改造」与内核版本署名。包名 `com.dshmobile.dsh_mobile`（特别版 `.special`）与数据/会话目录不变，覆盖安装保留数据；构建产物前缀改为 `makery-*`。0105 的「切换已保存 Key 仍 401」修复与 0106 的 P2/P1 仍在：重启分支清托管凭据、启动环境自愈与启动对账、撤销 Key 强制重启、Key 状态按 `preset|api|baseURL` 隔离、401 中文提示。x64 `zcode_test` 安装 0108 后首页 MAKERY 粒子字正常，运行时未重新解压；arm64 已构建，真机待验。1.7.4 的长消息分段渲染、天翼AI 预设与 developer-role compat 仍在。
 
 ## 3. 最近验证
 
@@ -37,9 +37,9 @@ Android 单 APK 内置真实 DSH Host `0.2.2-rc.1`：Flutter UI、Node 24、bash
 - Flutter tests：136/136
 - 网关 tests：114/114（新增「已保存 Key 生效时清理托管值」与「撤销启动环境 Key 强制重启」用例）
 - `dsh_model_runtime` 模块 tests：21/21（模块保留，但已不再参与 App 构建）
-- 2026-12-01 build 2026120108（MAKERY 品牌更名；x64 已验证 / arm64 已构建）：
+- 2026-12-01 build 2026120108（MAKERY 名称变更；x64 已验证 / arm64 已构建）：
   - 启动器 `application-label` 为 `MAKERY`，versionCode=`2026120108` / versionName=`1.8.0`；包名不变，覆盖安装保留数据与工作区。
-  - Dart/Kotlin 品牌串统一：首页粒子字 `MAKERY`、顶部「本机 Agent」、副标题「把任务交给 Agent」、About/抽屉页脚/通知渠道/运行时状态；About 新增「你的手机 Agent 创作间 · 基于 DSH 内核深度改造」，内核引擎行显示 `DSH 0.2.2-rc.1`。
+  - Dart/Kotlin 名称串统一：首页粒子字 `MAKERY`、顶部「本机 Agent」、副标题「把任务交给 Agent」、About/抽屉页脚/通知渠道/运行时状态；About 新增「你的手机 Agent 创作间 · 基于 DSH 内核深度改造」，内核引擎行显示 `DSH 0.2.2-rc.1`。
   - 查重：App Store 仅 `Makery: Pattern Companion`（手工图样）；GitHub 104 个 makery 仓库中仅 ComfyUI 前端与 macOS 会话小应用，均非手机 Agent；npm 为测试工厂/CMS 包。Google Play 页面在本机网络下超时，未直接检索。
   - x64 `zcode_test` 安装后首页截图确认 MAKERY 粒子字，运行时保持 `android-96`、网关 `0.1.54`（未重新解压）。
   - 产物：x64 `485d65ad…12e4`、arm64 `953f1069…7e5d`（真机待验）、source 见上表；artifacts 前缀改为 `makery-*`。

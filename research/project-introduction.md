@@ -297,7 +297,7 @@ repository root
 | 11-29 | 1.7.0 流式修复 | 进入 connected/每次 prompt 后强制 follow；冷会话假活句柄修复；attempt cache（2908） |
 | 11-30 | 1.7.1 安全 P0 + 审计 | Android shell fail-closed、Key Keystore + 读 denylist、web_fetch 审批/脱敏、权限文案；审计报告 13 页 |
 | 12-01 | 1.7.2 – 1.7.4 | 尝试缓存 per-session/500ms、ANR/前台服务/审批队列/用量截断/IO 下沉；流式 memo、完成通知、WS 背压、无障碍；天翼AI、长消息分段、401 提示、Key 槽位 |
-| 12-01 | 1.8.0 MAKERY | 品牌更名；启动器/首页/About/通知/文案统一；包名与数据不变；x64 验证，arm64 构建待真机 |
+| 12-01 | 1.8.0 MAKERY | 名称变更；启动器/首页/About/通知/文案统一；包名与数据不变；x64 验证，arm64 构建待真机 |
 | 12-01 | 文档与发布 | 工程文档归档；创建 `makery` 仓库（源码 + 文档） |
 
 ### 5.2 七个关键转折
@@ -417,7 +417,7 @@ repository root
 - **「把 44 个工具说明书藏起来 20 个」**：模型先看 24 个常驻工具 + 一份目录，需要时再 `tool_search` 加载；移动端上下文更贵，收益更明显。
 - **「信任边界审计」**：静态审计发现「只读约束不了 bash」「Key 在 Agent 可读路径且可外发」，1.7.1 用 fail-closed、Keystore、denylist、web_fetch 审批把 P0 全部关掉。
 - **「Key 不是显示已保存就能用」**：`.credentials.yaml` 优先于启动 env，切供应商时会带上一家旧 Key；1.7.4 用重启清托管值 + 启动对账 + 槽位状态键把 401 修掉。
-- **「从 DSHM 到 MAKERY」**：产品不再是「DSH 的手机版」，而是给初/中度用户的 Agent 创作平台；只改品牌层，包名和数据不动，覆盖安装保留一切。
+- **「从 DSHM 到 MAKERY」**：产品不再是「DSH 的手机版」，而是给初/中度用户的 Agent 创作平台；只改名称层，包名和数据不动，覆盖安装保留一切。
 
 ### 8.5 FAQ
 

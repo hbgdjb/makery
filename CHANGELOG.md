@@ -6,7 +6,7 @@
 
 ## [1.8.0] - 2026-12-01
 
-### build 2026120108（品牌更名 MAKERY：你的手机 Agent 创作间）
+### build 2026120108（MAKERY 名称变更：你的手机 Agent 创作间）
 
 - 应用名从 DSHM / DSH Mobile 更名为 **MAKERY**，定位为「让初/中度 AI 用户也能装技能、写插件、换本地模型，把 Agent 做成自己的样子」的手机 Agent 平台。
 - 启动器标签 `MAKERY` / `MAKERY 特别版`；首页粒子字标、About、抽屉页脚、通知渠道、运行时状态与错误文案统一改为 MAKERY / 本机 Agent；About 保留「基于 DSH 内核深度改造」和内核版本署名。
@@ -440,7 +440,7 @@
 
 ### build 2026112009（DSHM 字标改用 Allo）
 
-- 首页粒子字标 `DSHM` 从 serif 改为 Allo ROND 100、wght 600、tracking -2%，与品牌方向一致；其余 App 字体迁移同 build 2008。
+- 首页粒子字标 `DSHM` 从 serif 改为 Allo ROND 100、wght 600、tracking -2%，与名称方向一致；其余 App 字体迁移同 build 2008。
 - 验证：x64 `zcode_skills` 安装 build 2009，确认首页 DSHM 粒子字标已是 Allo ROND 100、w600、tracking -2%，首页/设置/关于/许可/技能 Markdown 正常，1.3× 字体缩放首页无溢出；`flutter analyze` 0 errors（4 条既有 info），`flutter test` 108/108；x64/arm64 APK 均确认包含 Allo 四字重与寒蝉。
 - 构建：`app/android/gradle.properties` 关闭 `kotlin.incremental`，规避 pub cache（C:）与工程（G:）跨盘增量缓存错误。
 - 产物：`dist/dsh-mobile-standard-v1.3.4-build2026112009-x64.apk`、`dist/dsh-mobile-standard-v1.3.4-build2026112009-arm64.apk`。
