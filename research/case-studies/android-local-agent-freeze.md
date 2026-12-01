@@ -149,7 +149,7 @@ Android 原生保活做得再好，MIUI/EMUI/ColorOS/One UI 也能一句话全�
 
 ---
 
-## 4. 已知解决不了的坑（设计时留好退路）
+## 4. 已知限制与设计退路
 
 1. **Pixel 的 Cached Apps Freezer 无法免 root 彻底关闭**，FGS 也可能被误冻（vision-camera #3005）→ 必须做中断恢复
 2. **Android 15 起 dataSync / mediaProcessing 有 24 小时内 6 小时累计上限**，超时 `onTimeout()` 不停止直接 ANR → 7×24 常驻推理别押宝在 dataSync 类型上，考虑 `mediaPlayback`（需真实媒体场景，滥用在审核会被拒）或分时调度

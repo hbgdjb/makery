@@ -376,7 +376,7 @@ python tools\zip_runtime.py `
 
 ### 7.2 插件中心 P1 + P2（原生生命周期）
 
-- 方案与 P0 结论：`docs/plans/advanced-settings-plugin-center-v2.md`、`docs/PLUGIN_API_PROBE.md`。
+- P0 结论：`docs/PLUGIN_API_PROBE.md`。
 - P0 已确认路线 A：DSH 自带 `pluginManager`（install/remove/update/inspect/listVersions/readBundleDetail）和 `pluginMarket`（索引/搜索/详情）；不需要 Native 写 profile 或 pnpm，也不需要 WebView 自动化。
 - 网关 0.1.22 新增 RPC：`plugins.indexes/setIndexes/catalog/detail/entryDetail/registries/inspect/install/uninstall/update/cancelInstall/operation/lastOperation/checkUpdates`。`PluginBridge` 负责操作快照、`plugin.operation` 事件和 `plugin-manager/install-state` 进度；安装/卸载/更新均走 DSH 原生服务，失败由 Host 恢复 profile。
 - 回环连接现在自动获得 `owner`（本机 App 控制自己的 Host），旧 operator 本机令牌也生效；LAN 设备仍用默认 tier。
@@ -423,7 +423,7 @@ python tools\zip_runtime.py `
 
 L4 + L1 理论上最多 3 次尝试。`DSH_TOOL_ARG_REPAIR=0` 可关闭 L4；`DSH_TOOL_ARG_REPAIR_MAX` 调整预算。App 暂无设置项。
 
-## 9. 必须记住的坑
+## 9. 关键注意事项
 
 1. **不要在中文路径下跑 Flutter analyzer**；工程路径保持 ASCII。
 2. **不要用 PowerShell `Get-Content | Set-Content` 改 UTF-8 文件**：曾给 `plugin/package.json` 写入 BOM，DSH profile 加载失败，Host 只起 3080 不起 9450，App 卡在“正在启动 DSH”。使用 Write/Edit 工具或显式 UTF-8。

@@ -2,7 +2,7 @@
 
 M1 + M2 的可重复验收流程。每项给出命令/操作与判定标准；全部勾选即可交付。
 
-> 环境准备与构建坑位见 [`INSTALL.md`](INSTALL.md)；失败时先查 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
+> 环境准备与构建注意事项见 [`INSTALL.md`](INSTALL.md)；失败时先查 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
 
 ## 0. 前置条件
 

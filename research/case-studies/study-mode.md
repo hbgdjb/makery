@@ -181,7 +181,7 @@ phase 取值：`off` / `active` / `awaiting_answer`。
 - 图片链路：gateway 0.1.39 + App 多图选择；mobiletest 真实模型收图，模拟器两张图 chips → 发送 → 问题卡通过。
 - `study-grading` skill 源码已加入 `plugin/builtin-skills/study-grading/SKILL.md`；模拟器上手动复制到 `$DSH_HOME/skills`，技能页已显示。下一次网关打包会作为内置技能种子。
 
-- 追问门控（1.4.4 / gateway `0.1.44`）：1.4.2 曾在 `agent/turn-stopping` 用 `agent.steer` 强制每轮调用 `study_ask`；实际体验后用户认为太严格，要求把决定权更多交给 AI。1.4.4 移除该强制注入，保留 pending 问题、同轮不可自判、先 judge 再换小问题等工具级门控。study policy 改为：模型判断何时检验；纯元问题/解释请求直接回答；只有学习者刚作答/证明且能指出最小缺口时才追问。验证：用户要求“只回复 OK、不要提问”，模型回 OK 后立即结束，未被强制 `study_ask`，状态保持 `active`。
+- 追问门控（1.4.4 / gateway `0.1.44`）：1.4.2 曾在 `agent/turn-stopping` 用 `agent.steer` 强制每轮调用 `study_ask`；实际体验表明强制反问过于严格，后续版本将是否追问的决定权交回模型。1.4.4 移除该强制注入，保留 pending 问题、同轮不可自判、先 judge 再换小问题等工具级门控。study policy 改为：模型判断何时检验；纯元问题/解释请求直接回答；只有学习者刚作答/证明且能指出最小缺口时才追问。验证：在“仅回复 OK、不要提问”的指令下，模型回复 OK 后立即结束，未被强制 `study_ask`，状态保持 `active`。
 - 发布（2026-11-21）：app `1.4.2` / build `2026112103`，gateway `0.1.42` / runtime `android-69`。arm64 `dist/dsh-mobile-standard-v1.4.2-build2026112103-arm64.apk` SHA-256 `bb4ddf71b54329bd750af0181b4b73e769cc6c23d0fb6edc3b696663e7eafaf5`；x64 `c1a3ae46f4ffc688bab801b181af5af0b82389b88a7193208eb122ad9ef89714`；source `90c6ebf5bd24d8edb3986279a495efde79f732a6cb5745c8091a08a60a3e1f15`。1.4.0/1.4.1 产物已归档到 `D:\dsh-artifacts-20261121\`。
 - x64 release 在 `zcode_test` 干净安装验证：设置「学习模式」入口、学习页、技能页 4 个启用（`study-grading` 已作为内置技能种子）；x64 debug 另验证两张图的气泡缩略图。
 
