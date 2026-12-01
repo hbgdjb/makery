@@ -1,0 +1,10 @@
+{
+  "app": "1.8.0",
+  "build": 2026120108,
+  "gateway": "0.1.54",
+  "runtime": "dsh-0.2.2-rc.1-android-96",
+  "dsh": "0.2.2-rc.1",
+  "edition": "standard",
+  "abi": "arm64",
+  "builtAt": "2026-12-01T22:17:12+08:00"
+}

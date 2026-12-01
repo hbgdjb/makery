@@ -1,0 +1,163 @@
+[
+  {
+    "shared": true,
+    "id": "img-text-encoder-qwen3-4b",
+    "repo": "Qwen/Qwen3-4B-GGUF",
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "name": "Qwen3-4B-Q4_K_M.gguf",
+    "host": "hf"
+  },
+  {
+    "shared": true,
+    "id": "img-vae-flux-ae",
+    "repo": "Comfy-Org/Z-Image-Turbo",
+    "file": "split_files/vae/ae.safetensors",
+    "name": "split_files/vae/ae.safetensors",
+    "host": "hf"
+  },
+  {
+    "id": "qwen3.5-0.8b-q4km",
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "host": "hf"
+  },
+  {
+    "id": "qwen3.5-2b-q4km",
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "file": "Qwen3.5-2B-Q4_K_M.gguf",
+    "fileIndex": 0,
+    "host": "hf"
+  },
+  {
+    "id": "qwen3.5-2b-q4km",
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "file": "mmproj-BF16.gguf",
+    "fileIndex": 1,
+    "host": "hf"
+  },
+  {
+    "id": "qwen3.5-4b-q4km",
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "file": "Qwen3.5-4B-Q4_K_M.gguf",
+    "fileIndex": 0,
+    "host": "hf"
+  },
+  {
+    "id": "qwen3.5-4b-q4km",
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "file": "mmproj-BF16.gguf",
+    "fileIndex": 1,
+    "host": "hf"
+  },
+  {
+    "id": "phi4-mini-q4km",
+    "repo": "unsloth/Phi-4-mini-instruct-GGUF",
+    "file": "Phi-4-mini-instruct-Q4_K_M.gguf",
+    "host": "hf"
+  },
+  {
+    "id": "gemma3-4b-qat-q4",
+    "repo": "google/gemma-3-4b-it-qat-q4_0-gguf",
+    "file": "gemma-3-4b-it-q4_0.gguf",
+    "host": "hf"
+  },
+  {
+    "id": "flux2-klein-4b-q4",
+    "repo": "unsloth/FLUX.2-klein-4B-GGUF",
+    "file": "flux-2-klein-4b-Q4_K_M.gguf",
+    "host": "hf"
+  },
+  {
+    "id": "flux2-klein-9b-q4",
+    "repo": "unsloth/FLUX.2-klein-9B-GGUF",
+    "file": "flux-2-klein-9b-Q4_K_M.gguf",
+    "host": "hf"
+  },
+  {
+    "id": "z-image-turbo",
+    "repo": "unsloth/Z-Image-Turbo-GGUF",
+    "file": "z-image-turbo-Q4_K_M.gguf",
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "model.int8.onnx",
+    "fileIndex": 0,
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "voices.bin",
+    "fileIndex": 1,
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "lexicon-zh.txt",
+    "fileIndex": 2,
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "tokens.txt",
+    "fileIndex": 3,
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "dict/jieba.dict.utf8",
+    "fileIndex": 4,
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "dict/hmm_model.utf8",
+    "fileIndex": 5,
+    "host": "hf"
+  },
+  {
+    "id": "kokoro-82m",
+    "repo": "csukuangfj/kokoro-int8-multi-lang-v1_0",
+    "file": "dict/user.dict.utf8",
+    "fileIndex": 6,
+    "host": "hf"
+  },
+  {
+    "id": "rapidocr",
+    "repo": "SWHL/RapidOCR",
+    "file": "PP-OCRv4/ch_PP-OCRv4_det_infer.onnx",
+    "fileIndex": 0,
+    "host": "hf"
+  },
+  {
+    "id": "rapidocr",
+    "repo": "SWHL/RapidOCR",
+    "file": "PP-OCRv1/ch_ppocr_mobile_v2.0_cls_infer.onnx",
+    "fileIndex": 1,
+    "host": "hf"
+  },
+  {
+    "id": "rapidocr",
+    "repo": "SWHL/RapidOCR",
+    "file": "PP-OCRv4/ch_PP-OCRv4_rec_infer.onnx",
+    "fileIndex": 2,
+    "host": "hf"
+  },
+  {
+    "id": "rapidocr",
+    "repo": "PaddlePaddle/PaddleOCR",
+    "file": "ppocr/utils/ppocr_keys_v1.txt",
+    "fileIndex": 3,
+    "url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/ppocr/utils/ppocr_keys_v1.txt",
+    "mirrors": [
+      "https://github.com/PaddlePaddle/PaddleOCR/raw/main/ppocr/utils/ppocr_keys_v1.txt"
+    ],
+    "host": "hf"
+  }
+]

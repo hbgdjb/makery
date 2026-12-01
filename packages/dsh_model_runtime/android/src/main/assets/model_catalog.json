@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-16",
+  "minRuntimeVersion": "0.1.0",
+  "sharedFiles": [
+    {
+      "id": "img-text-encoder-qwen3-4b",
+      "name": "Qwen3-4B 文本编码器",
+      "fileName": "Qwen3-4B-Q4_K_M.gguf",
+      "size": 2497280256,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "url": "https://hf-mirror.com/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+      "mirrors": [
+        "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+        "https://www.modelscope.cn/models/Qwen/Qwen3-4B-GGUF/resolve/master/Qwen3-4B-Q4_K_M.gguf"
+      ],
+      "note": "FLUX.2 Klein 4B/9B、Z-Image Turbo 共用；架构 Qwen3ForCausalLM"
+    },
+    {
+      "id": "img-vae-flux-ae",
+      "name": "FLUX / Z-Image VAE",
+      "fileName": "split_files/vae/ae.safetensors",
+      "size": 335304388,
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "url": "https://hf-mirror.com/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors",
+      "mirrors": [
+        "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors"
+      ],
+      "note": "FLUX / Z-Image 系列共用 VAE"
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen3.5-0.8b-q4km",
+      "name": "Qwen3.5 0.8B",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "A",
+      "description": "迷你级，旧机/低内存可跑；Qwen3.5 Apache-2.0。",
+      "version": "1.0.0",
+      "minRamMb": 2048,
+      "recommendedRamMb": 4096,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；许可按 Qwen3.5 原模型，发布前请复核"
+      },
+      "files": [
+        {
+          "name": "Qwen3.5-0.8B-Q4_K_M.gguf",
+          "size": 532517120,
+          "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf",
+            "https://www.modelscope.cn/models/unsloth/Qwen3.5-0.8B-GGUF/resolve/master/Qwen3.5-0.8B-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-2b-q4km",
+      "name": "Qwen3.5 2B",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "B",
+      "description": "中端机默认中文模型；含 mmproj（0.671 GB）可看图。",
+      "version": "1.0.0",
+      "minRamMb": 4096,
+      "recommendedRamMb": 6144,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；许可按 Qwen3.5 原模型，发布前请复核"
+      },
+      "files": [
+        {
+          "name": "Qwen3.5-2B-Q4_K_M.gguf",
+          "size": 1280835840,
+          "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf",
+            "https://www.modelscope.cn/models/unsloth/Qwen3.5-2B-GGUF/resolve/master/Qwen3.5-2B-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "mmproj-BF16.gguf",
+          "size": 671372992,
+          "sha256": "f17196c0d8fc756bc65be60075bd4a359917eee8a438505639511727c585d3c2",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-2B-GGUF/resolve/main/mmproj-BF16.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/mmproj-BF16.gguf",
+            "https://www.modelscope.cn/models/unsloth/Qwen3.5-2B-GGUF/resolve/master/mmproj-BF16.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-4b-q4km",
+      "name": "Qwen3.5 4B",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "C",
+      "description": "旗舰位中文首选；含 mmproj（0.676 GB）可看图。",
+      "version": "1.0.0",
+      "minRamMb": 6144,
+      "recommendedRamMb": 8192,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；许可按 Qwen3.5 原模型，发布前请复核"
+      },
+      "files": [
+        {
+          "name": "Qwen3.5-4B-Q4_K_M.gguf",
+          "size": 2740937888,
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
+            "https://www.modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/master/Qwen3.5-4B-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "mmproj-BF16.gguf",
+          "size": 675569344,
+          "sha256": "302b92d565080b9cc0281186979ae75a7429ec23d14f6f7607a035539b21f3a6",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-BF16.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-BF16.gguf",
+            "https://www.modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/master/mmproj-BF16.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phi4-mini-q4km",
+      "name": "Phi-4 Mini",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "C",
+      "description": "推理 / 数学 / 结构化输出 / 代码强，MIT 授权最干净。",
+      "version": "1.0.0",
+      "minRamMb": 6144,
+      "recommendedRamMb": 8192,
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；MIT 许可"
+      },
+      "files": [
+        {
+          "name": "Phi-4-mini-instruct-Q4_K_M.gguf",
+          "size": 2491874272,
+          "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a",
+          "url": "https://hf-mirror.com/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q4_K_M.gguf",
+            "https://www.modelscope.cn/models/unsloth/Phi-4-mini-instruct-GGUF/resolve/master/Phi-4-mini-instruct-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b-qat-q4",
+      "name": "Gemma 3 4B QAT",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_0",
+      "tier": "B",
+      "description": "Gemma 3 4B IT 量化感知训练版；平衡档，许可需复核。",
+      "version": "1.0.0",
+      "minRamMb": 6144,
+      "recommendedRamMb": 8192,
+      "license": {
+        "name": "Gemma Terms of Use",
+        "url": "https://ai.google.dev/gemma/terms",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "Google Gemma 许可，商用前请复核条款"
+      },
+      "files": [
+        {
+          "name": "gemma-3-4b-it-q4_0.gguf",
+          "size": 3155051328,
+          "sha256": "76aed0a8285b83102f18b5d60e53c70d09eb4e9917a20ce8956bd546452b56e2",
+          "url": "https://hf-mirror.com/google/gemma-3-4b-it-qat-q4_0-gguf/resolve/main/gemma-3-4b-it-q4_0.gguf",
+          "mirrors": [
+            "https://huggingface.co/google/gemma-3-4b-it-qat-q4_0-gguf/resolve/main/gemma-3-4b-it-q4_0.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flux2-klein-4b-q4",
+      "name": "FLUX.2 Klein 4B",
+      "family": "image",
+      "engine": "sd.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "C",
+      "description": "扩散本体 2.604 GB；共享 Qwen3-4B 编码器 + ae VAE（另计）。",
+      "version": "1.0.0",
+      "minRamMb": 8192,
+      "recommendedRamMb": 12288,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；编码器/VAE 为共享组件"
+      },
+      "sharedFiles": [
+        "img-text-encoder-qwen3-4b",
+        "img-vae-flux-ae"
+      ],
+      "files": [
+        {
+          "name": "flux-2-klein-4b-Q4_K_M.gguf",
+          "size": 2604311104,
+          "sha256": "0b25d143c8469b342bc5af3bce92b783bf6b0636d285f7b2f75e38af63af9a15",
+          "url": "https://hf-mirror.com/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flux2-klein-9b-q4",
+      "name": "FLUX.2 Klein 9B",
+      "family": "image",
+      "engine": "sd.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "D",
+      "description": "扩散本体 5.674 GB；共享 Qwen3-4B 编码器 + ae VAE（另计），旗舰机可选。",
+      "version": "1.0.0",
+      "minRamMb": 12288,
+      "recommendedRamMb": 16384,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；编码器/VAE 为共享组件"
+      },
+      "sharedFiles": [
+        "img-text-encoder-qwen3-4b",
+        "img-vae-flux-ae"
+      ],
+      "files": [
+        {
+          "name": "flux-2-klein-9b-Q4_K_M.gguf",
+          "size": 5673900320,
+          "sha256": "23cadc53168a1b9c607a79d2b8cf942deeb0b48dcdb6024bf757360c7a746c19",
+          "url": "https://hf-mirror.com/unsloth/FLUX.2-klein-9B-GGUF/resolve/main/flux-2-klein-9b-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/FLUX.2-klein-9B-GGUF/resolve/main/flux-2-klein-9b-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z-image-turbo",
+      "name": "Z-Image Turbo",
+      "family": "image",
+      "engine": "sd.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "C",
+      "description": "扩散本体 3.850 GB；共享 Qwen3-4B 编码器 + ae VAE（另计）。",
+      "version": "1.0.0",
+      "minRamMb": 8192,
+      "recommendedRamMb": 12288,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "GGUF 由 unsloth 量化；编码器/VAE 为共享组件"
+      },
+      "sharedFiles": [
+        "img-text-encoder-qwen3-4b",
+        "img-vae-flux-ae"
+      ],
+      "files": [
+        {
+          "name": "z-image-turbo-Q4_K_M.gguf",
+          "size": 3850130496,
+          "sha256": "4ab6bceb1f0b82c9e725f123848018eac662a6fc1d467c019e13e701afb7b55c",
+          "url": "https://hf-mirror.com/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_K_M.gguf",
+          "mirrors": [
+            "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/main/z-image-turbo-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro-82M",
+      "family": "tts",
+      "engine": "sherpa-onnx",
+      "format": "onnx",
+      "quantization": "int8",
+      "tier": "A",
+      "description": "sherpa-onnx 官方中文包（csukuangfj），含 tokens / 中文词典 / jieba 分词。",
+      "version": "1.0.0",
+      "minRamMb": 2048,
+      "recommendedRamMb": 4096,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "官方 sherpa-onnx 中文包；替代 hexgrad 的 PyTorch .pth"
+      },
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "size": 114202993,
+          "sha256": "75635ea3b85a32d00094dcdd61a258aba87c160f7c264c304a7b3ae9d734195e",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/model.int8.onnx",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/model.int8.onnx"
+          ]
+        },
+        {
+          "name": "voices.bin",
+          "size": 28200960,
+          "sha256": "1c5a5b983d3d50d8586d437a51f3faa2da7919ce76a013c081e65671a3447c29",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/voices.bin",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/voices.bin"
+          ]
+        },
+        {
+          "name": "lexicon-zh.txt",
+          "size": 2365182,
+          "sha256": "902bc2d20ac7c449c5ecbbbb23c89d12119c03ed5b8ed27f114f0260c9e35229",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/lexicon-zh.txt",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/lexicon-zh.txt"
+          ]
+        },
+        {
+          "name": "tokens.txt",
+          "size": 687,
+          "sha256": "6ebb6bb288f20f3ae8d004d3c2ca27697da27c037d75e81a60e2a6a663f95425",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/tokens.txt",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/tokens.txt"
+          ]
+        },
+        {
+          "name": "dict/jieba.dict.utf8",
+          "size": 5071204,
+          "sha256": "3043b77068e09c9904f27cad82f12b6ebe9dbdb5aeff3b25e45ab7f9c1122b55",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/dict/jieba.dict.utf8",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/dict/jieba.dict.utf8"
+          ]
+        },
+        {
+          "name": "dict/hmm_model.utf8",
+          "size": 519739,
+          "sha256": "f17790586ac86dd048c8adffed052c4bd2b28ed0682972c1275e59040c0589a7",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/dict/hmm_model.utf8",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/dict/hmm_model.utf8"
+          ]
+        },
+        {
+          "name": "dict/user.dict.utf8",
+          "size": 829194,
+          "sha256": "5faabcd0c52adf512de77fd7eee3d556da8c98b50f493b47c66a981b3a24959c",
+          "url": "https://hf-mirror.com/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/dict/user.dict.utf8",
+          "mirrors": [
+            "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/main/dict/user.dict.utf8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapidocr",
+      "name": "RapidOCR",
+      "family": "ocr",
+      "engine": "onnxruntime",
+      "format": "onnx",
+      "quantization": "fp32",
+      "tier": "A",
+      "description": "det + cls + rec + ppocr_keys_v1 字典；RapidOCR 完整三件套。",
+      "version": "1.0.0",
+      "minRamMb": 1024,
+      "recommendedRamMb": 2048,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://github.com/RapidAI/RapidOCR",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "检测/识别/方向分类来自 SWHL/RapidOCR；字典来自 PaddleOCR"
+      },
+      "files": [
+        {
+          "name": "PP-OCRv4/ch_PP-OCRv4_det_infer.onnx",
+          "size": 4745517,
+          "sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+          "url": "https://hf-mirror.com/SWHL/RapidOCR/resolve/main/PP-OCRv4/ch_PP-OCRv4_det_infer.onnx",
+          "mirrors": [
+            "https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv4/ch_PP-OCRv4_det_infer.onnx"
+          ]
+        },
+        {
+          "name": "PP-OCRv1/ch_ppocr_mobile_v2.0_cls_infer.onnx",
+          "size": 585532,
+          "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "url": "https://hf-mirror.com/SWHL/RapidOCR/resolve/main/PP-OCRv1/ch_ppocr_mobile_v2.0_cls_infer.onnx",
+          "mirrors": [
+            "https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv1/ch_ppocr_mobile_v2.0_cls_infer.onnx"
+          ]
+        },
+        {
+          "name": "PP-OCRv4/ch_PP-OCRv4_rec_infer.onnx",
+          "size": 10857958,
+          "sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "url": "https://hf-mirror.com/SWHL/RapidOCR/resolve/main/PP-OCRv4/ch_PP-OCRv4_rec_infer.onnx",
+          "mirrors": [
+            "https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv4/ch_PP-OCRv4_rec_infer.onnx"
+          ]
+        },
+        {
+          "name": "ppocr_keys_v1.txt",
+          "size": 26250,
+          "sha256": "a1c84d9bdb9ab29043c58896224d32941783eb821629618416dcb08f12886492",
+          "url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/ppocr/utils/ppocr_keys_v1.txt",
+          "mirrors": [
+            "https://github.com/PaddlePaddle/PaddleOCR/raw/main/ppocr/utils/ppocr_keys_v1.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-tiny-llm",
+      "name": "联调演示模型",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_0",
+      "tier": "A",
+      "description": "仅 debug 构建可见；由 tools/mock-model-server.mjs 提供，用于验证下载/暂停/续传/SHA。",
+      "version": "1.0.0",
+      "minRamMb": 512,
+      "recommendedRamMb": 1024,
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://example.invalid/demo-license",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "本地联调数据，不是真实模型"
+      },
+      "files": [
+        {
+          "name": "demo-tiny-llm.gguf",
+          "size": 8388608,
+          "sha256": "d521072d1cb032cc9ce2e25ba8c6fb6a03a20eb5a49c5206f21912b8fd8141a5",
+          "url": "http://127.0.0.1:18080/demo-tiny-llm.gguf",
+          "mirrors": [
+            "http://10.0.2.2:18080/demo-tiny-llm.gguf"
+          ]
+        }
+      ],
+      "debugOnly": true
+    },
+    {
+      "id": "lfm25-1.2b-instruct",
+      "name": "LFM2.5 1.2B Instruct(测试)",
+      "family": "llm",
+      "engine": "llama.cpp",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "tier": "A",
+      "description": "Liquid AI LFM2.5 1.2B,端侧小模型;用于验证移植后的官方推理核心。",
+      "version": "1.0.0",
+      "minRamMb": 2048,
+      "recommendedRamMb": 4096,
+      "license": {
+        "name": "LFM Open License",
+        "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct",
+        "commercialUse": true,
+        "version": "1",
+        "notice": "测试用:文件由本地侧载,不依赖网络下载"
+      },
+      "files": [
+        {
+          "name": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "size": 730895168,
+          "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+          "url": "https://www.modelscope.cn/models/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/master/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "mirrors": [
+            "https://hf-mirror.com/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf"
+          ]
+        }
+      ]
+    }
+  ]
+}

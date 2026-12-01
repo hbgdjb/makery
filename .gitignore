@@ -1,0 +1,36 @@
+# Secrets and local device state
+.secrets/
+tools/.device*.json
+app/android/local.properties
+
+# Build outputs
+app/build/
+app/.dart_tool/
+app/android/.gradle/
+app/android/.kotlin/
+app/android/build/
+app/android/app/build/
+plugin/lib/
+plugin/node_modules/
+plugin/*.tgz
+plugin/.plugin-manager/
+packages/**/build/
+packages/**/.dart_tool/
+packages/**/example/
+
+# Runtime / native binaries (obtained from Release or local dist)
+app/android/app/src/main/assets/dsh-runtime.zip
+app/android/app/src/main/assets/codegraph.zip
+app/android/app/src/main/assets/abi/*.zip
+app/android/app/src/main/jniLibs/**/*.so
+packages/dsh_model_runtime/android/src/main/jniLibs/**/*.so
+
+# Distribution and logs
+dist/
+*.log
+*.hprof
+hs_err_pid*.log
+Thumbs.db
+.DS_Store
+.idea/
+*.iml

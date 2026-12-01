@@ -1,0 +1,5 @@
+# dsh-mobile-gateway bundle layer: insert the plugin row into the profile stack.
+# The user patch layer may override the row config afterwards.
+- insert:
+    - id: dsh-mobile-gateway
+      name: '@local/dsh-mobile-gateway'

@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "appLabel": "DSH Mobile 特别版",
+  "defaultModel": "deepseek-v4.1-flash",
+  "vision": true,
+  "providers": [
+    {
+      "id": "open-design",
+      "name": "Open Design",
+      "baseURL": "https://amr-link.open-design.ai/v1",
+      "api": "openai-completions",
+      "keyFile": ".secrets/special-key.txt",
+      "models": [
+        "DeepSeek V4.1 Flash"
+      ]
+    },
+    {
+      "id": "agnes",
+      "name": "Agnes",
+      "baseURL": "https://agnes.example.com/v1",
+      "api": "openai-completions",
+      "keyFile": ".secrets/agnes-key.txt",
+      "maxTokens": 65536,
+      "models": [
+        "agnes-3.0-flash"
+      ]
+    }
+  ]
+}

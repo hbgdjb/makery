@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>圆角谱系 · Allo ROND 100 对照</title>
+<style>
+  @font-face {
+    font-family: "Allo";
+    src: url("assets/allo-variable-v103.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Rubik Face";
+    src: url("assets/rubik-var.ttf") format("truetype");
+    font-weight: 300 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Figtree Face";
+    src: url("assets/figtree-var.ttf") format("truetype");
+    font-weight: 300 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Quicksand Face";
+    src: url("assets/quicksand-var.ttf") format("truetype");
+    font-weight: 300 700;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Nunito Face";
+    src: url("assets/nunito-var.ttf") format("truetype");
+    font-weight: 200 1000;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Chill Round";
+    src: url("assets/chillroundf-v3.ttf") format("truetype");
+    font-weight: 400;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Noto Sans SC";
+    src: url("assets/noto-sans-sc-vf.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: block;
+  }
+
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #5f5f5f;
+    --faint: #737373;
+    --rule: #d8d8d8;
+    --wash: #f5f5f5;
+
+    --rond: 100;
+
+    --font-allo: "Allo", "Noto Sans SC", sans-serif;
+    --font-rubik: "Rubik Face", "Noto Sans SC", sans-serif;
+    --font-figtree: "Figtree Face", "Noto Sans SC", sans-serif;
+    --font-quicksand: "Quicksand Face", "Noto Sans SC", sans-serif;
+    --font-nunito: "Nunito Face", "Noto Sans SC", sans-serif;
+    --font-cn-round: "Chill Round", "Noto Sans SC", sans-serif;
+    --font-cn-base: "Noto Sans SC", "Allo", sans-serif;
+    --font-mix-round: "Allo", "Chill Round", "Noto Sans SC", sans-serif;
+
+    --display: clamp(40px, 5.2vw, 62px);
+    --h2: 26px;
+    --body: 18px;
+    --small: 14px;
+    --micro: 11px;
+
+    --gutter: clamp(22px, 4.5vw, 56px);
+    --measure: 1180px;
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+    --space-5: 64px;
+
+    --tracking-caps: 0.09em;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--paper); }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-mix-round);
+    font-size: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+  }
+
+  .page {
+    width: 100%;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-5);
+  }
+
+  .micro {
+    font-size: var(--micro);
+    line-height: 1.4;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .allo { font-family: var(--font-allo); font-variation-settings: "ROND" var(--rond); }
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: 22px 0 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .masthead .brand { font-family: var(--font-allo); font-variation-settings: "ROND" var(--rond); font-size: 15px; letter-spacing: -0.01em; text-transform: none; }
+  .masthead .mid { text-align: center; }
+  .masthead .right { text-align: right; }
+
+  .hero { padding: var(--space-5) 0 0; }
+  .kicker { margin: 0 0 10px; }
+  h1 {
+    margin: 0;
+    font-family: var(--font-mix-round);
+    font-size: var(--display);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+  h1 .num {
+    font-family: var(--font-allo);
+    font-variation-settings: "ROND" var(--rond);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  h1 .allo {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .deck {
+    margin: var(--space-3) 0 0;
+    max-width: 58ch;
+    font-family: var(--font-mix-round);
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .deck b { color: var(--ink); font-weight: 400; }
+
+  .rond-scale {
+    margin-top: var(--space-4);
+    padding: 18px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  .scale-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .scale-top .label { color: var(--ink); }
+  .scale-track {
+    position: relative;
+    height: 22px;
+    border-top: 1px solid var(--ink);
+  }
+  .scale-track .tick {
+    position: absolute;
+    top: -1px;
+    width: 1px;
+    height: 7px;
+    background: var(--ink);
+    transform: translateX(-0.5px);
+  }
+  .scale-track .t0 { left: 0; }
+  .scale-track .t50 { left: 50%; }
+  .scale-track .t100 { left: 100%; }
+  .scale-track .dot {
+    position: absolute;
+    top: -4px;
+    left: 100%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .scale-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 11px;
+  }
+  .scale-bottom span:nth-child(2) { text-align: center; }
+  .scale-bottom span:nth-child(3) { text-align: right; }
+
+  .glyph-band {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(20px, 3vw, 44px);
+    margin-top: var(--space-5);
+    padding: var(--space-3) 0 14px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .glyph { display: flex; flex-direction: column; gap: 10px; flex: 0 0 auto; }
+  .glyph .form {
+    display: block;
+    font-family: var(--font-allo);
+    font-variation-settings: "ROND" var(--rond);
+    font-size: clamp(68px, 9.6vw, 128px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .glyph .form.cn {
+    font-family: var(--font-cn-round);
+    font-size: clamp(56px, 7.2vw, 96px);
+    letter-spacing: 0;
+  }
+  .glyph .label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--micro);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .glyph .label .name { font-size: 12px; letter-spacing: 0.02em; color: var(--ink); text-transform: none; }
+  .seam {
+    align-self: stretch;
+    flex: 1 1 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+  }
+  .seam::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--rule);
+  }
+  .seam span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: var(--paper);
+    padding: 6px 8px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  section { padding-top: var(--space-5); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-mix-round);
+    font-size: var(--h2);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .section-head .side { text-align: right; }
+
+  .faces { border-bottom: 1px solid var(--rule); }
+
+  .face-row {
+    display: grid;
+    grid-template-columns: 188px minmax(0, 1fr) 230px;
+    gap: var(--space-4);
+    align-items: start;
+    padding: 26px 0 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .face-row:last-child { border-bottom: 0; }
+
+  .face-meta { padding-top: 4px; }
+  .face-meta .ref {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-cn-round);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .face-name {
+    display: block;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .face-spec {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-cn-base);
+    font-size: 10.5px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .face-sample { min-width: 0; }
+  .sample-big {
+    font-size: clamp(42px, 4.8vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .sample-phrase {
+    margin-top: 12px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .face-note {
+    margin: 6px 0 0;
+    font-family: var(--font-mix-round);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .allo-face { font-family: var(--font-allo); font-variation-settings: "ROND" var(--rond); }
+  .rubik-face { font-family: var(--font-rubik); }
+  .figtree-face { font-family: var(--font-figtree); }
+  .quicksand-face { font-family: var(--font-quicksand); }
+  .nunito-face { font-family: var(--font-nunito); }
+  .cn-base-face { font-family: var(--font-cn-base); }
+  .cn-round-face { font-family: var(--font-cn-round); }
+
+  .cn-glyph {
+    font-family: var(--font-cn-round);
+    font-size: clamp(44px, 4.6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+  .cn-phrase {
+    margin-top: 12px;
+    font-family: var(--font-cn-round);
+    font-size: 20px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
+  .cn-base-face .cn-glyph,
+  .cn-base-face .cn-phrase { font-family: var(--font-cn-base); }
+  .mixed-face .cn-glyph,
+  .mixed-face .cn-phrase { font-family: var(--font-mix-round); font-variation-settings: "ROND" var(--rond); }
+  .mixed-face .cn-glyph .cn,
+  .mixed-face .cn-phrase .cn { font-family: var(--font-cn-round); }
+
+  .note-block {
+    margin-top: var(--space-3);
+    padding: 14px 16px;
+    background: var(--wash);
+    font-family: var(--font-mix-round);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 82ch;
+  }
+  .note-block b { color: var(--ink); font-weight: 400; }
+
+  .colophon {
+    margin-top: var(--space-5);
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .colophon p {
+    margin: 0;
+    font-family: var(--font-cn-base);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .colophon .id { font-family: var(--font-allo); font-variation-settings: "ROND" var(--rond); color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .masthead { flex-wrap: wrap; }
+    .masthead .mid { display: none; }
+    .face-row {
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--space-3) var(--space-4);
+    }
+    .face-note { grid-column: 2; margin-top: 0; }
+    .section-head { flex-wrap: wrap; }
+    .section-head .side { text-align: left; }
+    .sample-big { white-space: normal; }
+  }
+
+  @media (max-width: 520px) {
+    .face-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0 26px; }
+    .face-note { grid-column: 1; }
+    .face-name { font-size: 21px; }
+    .sample-big { font-size: 38px; }
+    .sample-phrase { font-size: 17px; }
+    .cn-glyph { font-size: 40px; }
+    .cn-phrase { font-size: 17px; }
+    .glyph .form { font-size: 64px; }
+    .glyph .label { white-space: normal; }
+    .scale-bottom { font-size: 9px; }
+    .deck { font-size: 15.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead" data-od-id="masthead">
+    <div class="micro brand">Rounded Specimen</div>
+    <div class="micro mid">Allo ROND 100 · 圆角字体对照</div>
+    <div class="micro right">2026 · 11 · 20</div>
+  </header>
+
+  <main>
+    <section class="hero" data-od-id="hero" aria-labelledby="hero-title">
+      <p class="kicker micro">ROUNDED SPECIMEN — 圆角谱系</p>
+      <h1 id="hero-title">把圆角拉到 <span class="num">100</span>，<br />谁最像 <span class="allo">Allo</span>？</h1>
+      <p class="deck">Allo 的 ROND 轴默认是 50，范围 0–100。这一页把它的圆角固定到 <b>100</b>，再和 Rubik、Figtree、Quicksand、Nunito 并排；中文一侧用寒蝉全圆体。所有西文样本同为 400 字重、同一字号。</p>
+
+      <div class="rond-scale" data-od-id="rond-scale" aria-label="Allo 圆角轴刻度">
+        <div class="scale-top micro"><span class="label">Allo · ROND</span><span>本页固定 100</span></div>
+        <div class="scale-track">
+          <span class="tick t0"></span>
+          <span class="tick t50"></span>
+          <span class="tick t100"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="scale-bottom micro"><span>0 · 锐利</span><span>50 · 默认</span><span>100 · 本页</span></div>
+      </div>
+    </section>
+
+    <div class="glyph-band" data-od-id="glyph-band" aria-hidden="true">
+      <div class="glyph">
+        <span class="form">Aa</span>
+        <span class="label"><span class="name">Allo</span><span>ROND 100 · wght 400</span></span>
+      </div>
+      <div class="seam"><span>same corner?</span></div>
+      <div class="glyph">
+        <span class="form cn">圆角</span>
+        <span class="label"><span class="name">寒蝉全圆体</span><span>单字重</span></span>
+      </div>
+    </div>
+
+    <section data-od-id="latin" aria-labelledby="latin-title">
+      <div class="section-head">
+        <h2 id="latin-title">西文 · 五种圆角</h2>
+        <div class="micro side">同一句话 · 同一字重 · 同一字号</div>
+      </div>
+
+      <div class="faces">
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="ref">Reference · 参照</span>
+            <span class="face-name allo-face">Allo</span>
+            <span class="face-spec">ROND 100 · wght 100–900 · OFL</span>
+          </div>
+          <div class="face-sample allo-face">
+            <div class="sample-big">Rr Gg Qq 0123</div>
+            <div class="sample-phrase">Friendly, but not too cute.</div>
+          </div>
+          <p class="face-note">转角最柔，骨架仍是中性 UI 字。Allo 的厉害之处是圆度可调，而不是只能做一种圆。</p>
+        </article>
+
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="face-name rubik-face">Rubik</span>
+            <span class="face-spec">wght 300–900 · OFL</span>
+          </div>
+          <div class="face-sample rubik-face">
+            <div class="sample-big">Rr Gg Qq 0123</div>
+            <div class="sample-phrase">Friendly, but not too cute.</div>
+          </div>
+          <p class="face-note">圆角最克制，整体最接近 Allo 的 50–70 档；字面略宽，做界面很稳。</p>
+        </article>
+
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="face-name figtree-face">Figtree</span>
+            <span class="face-spec">wght 300–900 · OFL</span>
+          </div>
+          <div class="face-sample figtree-face">
+            <div class="sample-big">Rr Gg Qq 0123</div>
+            <div class="sample-phrase">Friendly, but not too cute.</div>
+          </div>
+          <p class="face-note">更几何，转角圆得均匀；正文和小标题都舒服，但个性比 Allo 弱一点。</p>
+        </article>
+
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="face-name quicksand-face">Quicksand</span>
+            <span class="face-spec">wght 300–700 · OFL</span>
+          </div>
+          <div class="face-sample quicksand-face">
+            <div class="sample-big">Rr Gg Qq 0123</div>
+            <div class="sample-phrase">Friendly, but not too cute.</div>
+          </div>
+          <p class="face-note">端头全圆、笔画偏细；更像轻盈的标题字，不适合小字号长正文。</p>
+        </article>
+
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="face-name nunito-face">Nunito</span>
+            <span class="face-spec">wght 200–1000 · OFL</span>
+          </div>
+          <div class="face-sample nunito-face">
+            <div class="sample-big">Rr Gg Qq 0123</div>
+            <div class="sample-phrase">Friendly, but not too cute.</div>
+          </div>
+          <p class="face-note">圆端头 + 人文骨架；比 Allo 更暖、更可爱，长文很耐读。</p>
+        </article>
+      </div>
+    </section>
+
+    <section data-od-id="chinese" aria-labelledby="cn-title">
+      <div class="section-head">
+        <h2 id="cn-title">中文 · 圆角落到汉字上</h2>
+        <div class="micro side">方角基准 · 全圆 · 中西混排</div>
+      </div>
+
+      <div class="faces">
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="ref">Baseline · 基准</span>
+            <span class="face-name cn-base-face">Noto Sans SC</span>
+            <span class="face-spec">wght 100–900 · OFL</span>
+          </div>
+          <div class="face-sample cn-base-face">
+            <div class="cn-glyph">圆角</div>
+            <div class="cn-phrase">圆角不是把笔画端头磨圆，而是让转角变得柔和。</div>
+          </div>
+          <p class="face-note">直角、均匀、克制。它是“不圆”的参照；Allo 配 Noto 时就回退到它。</p>
+        </article>
+
+        <article class="face-row">
+          <div class="face-meta">
+            <span class="face-name cn-round-face">寒蝉全圆体</span>
+            <span class="face-spec">ChillRoundF v3.0 · 单字重 · OFL</span>
+          </div>
+          <div class="face-sample cn-round-face">
+            <div class="cn-glyph">圆角</div>
+            <div class="cn-phrase">圆角不是把笔画端头磨圆，而是让转角变得柔和。</div>
+          </div>
+          <p class="face-note">汉字、中文标点一起变圆；和 Allo ROND 100 的圆度最接近，适合标题、短句和品牌。</p>
+        </article>
+
+        <article class="face-row mixed-face">
+          <div class="face-meta">
+            <span class="ref">Pairing · 混排</span>
+            <span class="face-name">Allo <span class="cn-round-face">+</span> 寒蝉全圆体</span>
+            <span class="face-spec">Allo ROND 100 + ChillRoundF</span>
+          </div>
+          <div class="face-sample">
+            <div class="cn-glyph">圆角 <span class="cn">汉字</span></div>
+            <div class="cn-phrase">Allo 的 ROND 拉到 100，<span class="cn">中文交给寒蝉全圆体。</span></div>
+          </div>
+          <p class="face-note">西文与汉字的圆角终于对齐；全角标点由寒蝉全圆体出字。弯引号 U+2018 / U+201C 仍在 Allo 里，要让它也走中文，需要单独指定。</p>
+        </article>
+      </div>
+
+      <p class="note-block" data-od-id="cn-note"><b>还想更“可调”的话：</b>Resource Han Rounded 是思源黑体的圆角衍生版，字重 200–900，圆度 0–100 可变，有 CN/TW/HK/JP/KR 子集；机制和 Allo 的 ROND 轴最像，但发布包较大，本页没有内置。</p>
+    </section>
+
+    <footer class="colophon" data-od-id="colophon">
+      <p><span class="id">Allo 1.0.3</span> · Noto Sans SC · Rubik · Figtree · Quicksand · Nunito · 寒蝉全圆体 — 均为 SIL OFL 1.1</p>
+      <p>本页 Allo 固定 ROND 100（默认 50）· 字体与许可见 assets/</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

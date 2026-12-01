@@ -1,0 +1,15 @@
+flowchart TB
+  P["Permission mode<br/>只读 / 变更前确认"] --> S["sandbox-local"]
+  S --> A{"Platform"}
+  A -->|Android| N["android-fs<br/>argv unchanged<br/>enforcement=partial"]
+  N --> B["bash runs as app UID"]
+  B --> E["effect outside workspace<br/>app-private files / external storage"]
+  R["read tool"] --> F["reads pass through<br/>all modes"]
+  F --> K["read model_key_*<br/>from SharedPreferences"]
+  K --> W["web_fetch arbitrary http(s)<br/>no approval"]
+  W --> X["external URL / exfiltration"]
+  C["session_create"] --> D["child session<br/>deployment default workspace-write"]
+  N -. "P0: fail closed or mediate" .-> B
+  F -. "P0: read denylist / secret broker" .-> K
+  K -. "P0: egress control" .-> W
+  C -. "P1: inherit parent policy" .-> D

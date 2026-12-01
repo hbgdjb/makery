@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph PKG["Android package com.dshmobile.dsh_mobile (one UID, one data dir)"]
+    UI["Flutter UI<br/>permission chips, chat"]
+    GW["Mobile gateway<br/>WSS 9450 / web 3080"]
+    HOST["Node DSH Host<br/>setsid child of app process"]
+    LOOP["Agent loop<br/>prompt assembly + LLM + tools"]
+    FST["File tools<br/>write fenced / read open"]
+    BASH["bash tool<br/>fresh shell per call"]
+    SESS[("Session log<br/>session.v4.jsonl.zstd")]
+    PREFS[("SharedPreferences<br/>model_key_* API key")]
+    EXT[("External storage<br/>MANAGE_EXTERNAL_STORAGE")]
+  end
+  UI <--> GW <--> HOST --> LOOP
+  LOOP --> FST --> SESS
+  FST -->|absolute read| PREFS
+  LOOP --> BASH --> SESS
+  BASH -->|"android-fs: original argv, enforcement=partial"| EXT
+  LOOP -->|"session_create, default workspace-write"| CHILD["Child session"]
+  LOOP -->|"web_fetch any http(s), no approval"| NET["Internet"]
+  LOOP -->|"DSH_MODEL_API_KEY"| LLM["Model provider"]
+  PREFS -.->|"same UID, readable by tools"| FST
+  EXT -.->|"all files, same UID"| BASH
