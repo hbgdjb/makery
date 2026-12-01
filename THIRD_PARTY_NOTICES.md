@@ -16,4 +16,4 @@ MAKERY 的源代码采用 MIT License（见 `LICENSE`）。仓库和构建产物
 | npm 依赖（gateway） | 网关 | 见 `plugin/pnpm-lock.yaml` 与各包 LICENSE |
 | Dart/Flutter 依赖 | App | 见 `app/pubspec.lock` 与各包 LICENSE |
 
-> 本表不是法律意见。公开分发前请按实际打包内容逐项核对上游许可证与 NOTICE 要求，尤其是 DSH 运行时、LibreOffice WASM、sharp WASM、字体与 CodeGraph。
+> 本文件不构成法律意见。公开分发前请按实际打包内容逐项核对上游许可证与 NOTICE 要求，尤其是 DSH 运行时、LibreOffice WASM、sharp WASM、字体与 CodeGraph。

@@ -3,7 +3,7 @@
 > 整理日期：2026-12-01
 > 当前版本：App `1.8.0` / build `2026120108` / gateway `0.1.54` / runtime `dsh-0.2.2-rc.1-android-96` / DSH `0.2.2-rc.1`
 > 前身：DSHM / DSH Mobile（2026-12-01 更名；包名与数据目录不变）
-> 主要依据：本工作区 29 个会话、仓库 `CHANGELOG.md` / `PROJECT-STATE.md` / `VERSION-HISTORY.md`、五份专题研究、2026-11-30 安全审计与后台冻结调研（索引见 [MAKERY-专题索引](topic-index.md)）。
+> 主要依据：`CHANGELOG.md`、`PROJECT-STATE.md`、`VERSION-HISTORY.md`、工程专题文档与 2026-11-30 安全审计（索引见 [Engineering Documentation Index](topic-index.md)）。
 > 说明：本文是「介绍素材 + 事实底稿」，不是发布文案；所有版本、哈希、验证状态以仓库文档为准。
 
 ---
@@ -241,7 +241,7 @@ repository root
   protocol/            dsm/1 协议
   tools/               构建、E2E、P0/P1/P2 补丁与验证
   docs/                安装、运行时、验收、故障排查
-  research/            MAKERY 研究档案（本工作区整理后放入）
+  research/            工程文档（概览/技术专题/审计/设计）
   dist/                APK / 源码包 / SHA-256（不入库）
 ```
 
@@ -298,13 +298,13 @@ repository root
 | 11-30 | 1.7.1 安全 P0 + 审计 | Android shell fail-closed、Key Keystore + 读 denylist、web_fetch 审批/脱敏、权限文案；审计报告 13 页 |
 | 12-01 | 1.7.2 – 1.7.4 | 尝试缓存 per-session/500ms、ANR/前台服务/审批队列/用量截断/IO 下沉；流式 memo、完成通知、WS 背压、无障碍；天翼AI、长消息分段、401 提示、Key 槽位 |
 | 12-01 | 1.8.0 MAKERY | 品牌更名；启动器/首页/About/通知/文案统一；包名与数据不变；x64 验证，arm64 构建待真机 |
-| 12-01 | 档案与发布 | 本工作区整理为 MAKERY 档案；新建 `makery` 私有仓库，准备文档 + 源码发布 |
+| 12-01 | 文档与发布 | 工程文档归档；创建 `makery` 仓库（源码 + 文档） |
 
 ### 5.2 七个关键转折
 
 **1）从「远程壳」到「本机真实 Host」**
 
-最初的 M1 计划是「Flutter 安卓原生 UI + 纯局域网远程控制插件」，不做桌面 UI 套壳、不走公网中继。1.0.0 之后用户明确要求「完整的运行时一个都不能少」「基础还是以 deepseek harness 为准，使用它的内核」，项目转向 Bionic-only 的真实 DSH 运行时：不引入 proot，不自己重写 Agent，只做 Android 平台 shim。这是 MAKERY 与其它 DSH 手机版的分水岭。
+最初的 M1 计划是「Flutter 安卓原生 UI + 纯局域网远程控制插件」，不做桌面 UI 套壳、不走公网中继。1.0.0 之后，项目目标收敛为「完整运行时 + 以 DSH 为内核」：保留真实 DSH Host，不引入 proot，不重写 Agent，仅做 Android 平台适配。这是 MAKERY 与其它 DSH 手机版的分界。
 
 **2）从「能跑」到「稳定」：会话坏死五缺口**
 
@@ -473,7 +473,7 @@ A：核心区别是「真 Host + 单 APK + 完整工具链 + 原生 Flutter + �
 
 ## 9. 文档与索引
 
-- 逐会话纪要：[MAKERY 会话编年](session-chronicle.md)
+- 工程文档索引：[topic-index.md](topic-index.md)
 - 专题文档索引：[MAKERY 专题索引](topic-index.md)
 - 工作区导航：[README](README.md)
 - 安全审计：[report.md](security/agent-audit-20261130/report.md)
@@ -482,4 +482,4 @@ A：核心区别是「真 Host + 单 APK + 完整工具链 + 原生 Flutter + �
 - 逐版本改动：`CHANGELOG.md`
 - 1.0–1.3.1 版本索引：`docs/VERSION-HISTORY.md`
 
-> 维护约定：每次新增版本或会话，先补 [MAKERY 会话编年](session-chronicle.md) 的表格与对应小节，再更新本文 §2/§5 的版本号；专题文档只在结论变化时改。所有「已落地」都要带版本四元组，避免把计划写成现状。
+> 维护约定：版本变更时更新本文 §2/§5 的版本号与关键数字，并同步 `CHANGELOG.md`、`PROJECT-STATE.md`；专题文档仅在结论变化时修改。所有「已落地」均需标注版本四元组，避免将计划表述为现状。

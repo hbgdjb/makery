@@ -129,7 +129,7 @@ Android 原生保活做得再好，MIUI/EMUI/ColorOS/One UI 也能一句话全�
 - **[ionclaw/ionclaw](https://github.com/ionclaw/ionclaw)** — C++ Agent 编排器，llama.cpp + 本地 GGUF，覆盖 iOS/Android/嵌入式（见 [llama.cpp 讨论帖](https://github.com/ggml-org/llama.cpp/discussions/23985)）
 - **[llm-d/llm-d-async · Issue #467](https://github.com/llm-d/llm-d-async/issues/467)** — 可恢复长时间生成的协议设计（`background: true` + partial output 续传），思路可移植到手机端中断恢复
 
-### 参考案例 Issue（踩坑实录，排查时对照用）
+### 参考 Issue（排查对照）
 
 - **[margelo/react-native-vision-camera · Issue #3005](https://github.com/margelo/react-native-vision-camera/issues/3005)** — Pixel + Android 14：前台服务明明在跑，30 秒后仍被 freezer 冻结（logcat 有 `freezing` 记录），一加/模拟器不复现。说明 **FGS 不是免死金牌**，Pixel 特定版本有误冻 bug
 - **[home-assistant/android · Issue #7761](https://github.com/home-assistant/android/issues/7761)** — dataSync 前台服务的本地推送持续中断，需用户手动打开 App 才恢复——FGS 类型与系统判定不匹配的典型案例

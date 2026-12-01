@@ -6,7 +6,7 @@ MAKERY 把完整的 Agent 运行时装进 Android 单 APK：Flutter 原生 UI、
 
 > 当前源码基线：App `1.8.0` / build `2026120108` / gateway `0.1.54` / runtime `dsh-0.2.2-rc.1-android-96`。
 > 这不是 DeepSeek / DSH 官方仓库；这是个人/小范围项目，基于 DSH 内核做移动端改造。
-> 研究、排障、会话档案在 [`research/`](research/)。
+> 工程文档、技术专题、安全审计与设计资料在 [`research/`](research/)。
 
 ## 核心能力
 
@@ -33,7 +33,7 @@ makery/
   protocol/            dsm/1 协议
   tools/               构建、E2E、P0/P1/P2 补丁与验证
   docs/                安装、运行时、验收、故障排查
-  research/            MAKERY 研究档案（项目介绍/会话编年/专题/审计/设计）
+  research/            工程文档（概览/技术专题/审计/设计）
   version.json         唯一版本源
   CHANGELOG.md         逐版本构建记录
   PROJECT-STATE.md     交接状态
@@ -108,8 +108,7 @@ DshRuntimeService
 ## 文档
 
 - [项目介绍](research/project-introduction.md)
-- [会话编年（2026-11-09 → 12-01）](research/session-chronicle.md)
-- [研究专题索引](research/topic-index.md)
+- [工程文档索引](research/topic-index.md)
 - [安全审计（2026-11-30）](research/security/agent-audit-20261130/report.md)
 - [后台冻结调研](research/case-studies/android-local-agent-freeze.md)
 - 工程状态：[`PROJECT-STATE.md`](PROJECT-STATE.md)

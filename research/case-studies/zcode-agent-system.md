@@ -17,7 +17,7 @@
 
 同时要公平地说：**DSH 的架构比 ZCode 更"平台化"**——prompt 注册表支持作用域遮蔽、变量、`complete` 整段替换、严格插值校验；每个包的 README 都写明 token 与 KV cache 影响；session 有 JSONL+zstd 持久化与 v0→v4 格式迁移、SQLite FTS 检索、OTel 遥测；执行器有独占屏障 + 有界滚动池 + 按模型顺序提交 + 取消时合成 tool result。这些是 ZCode 的单体 bundle 里看不到的。
 
-一句话：**ZCode 赢在"把一个成熟 agent 的行为打磨到位"，DSH 赢在"把一个 agent 平台搭得干净"。** 本机 DSH 之所以显得更弱，还有一部分是 `dsh-purge` 补丁把几项直接影响模型表现的机制关掉了（见 §5、§6）。
+结论：ZCode 的优势在于成熟 Agent 的行为工程更细，DSH 的优势在于平台架构更完整。本机 DSH 表现相对较弱，部分原因是 `dsh-purge` 补丁关闭了若干直接影响模型表现的机制（见 §5、§6）。
 
 ---
 
@@ -93,7 +93,7 @@ function koc(e,t){return[["",e?woc:Soc,"",MKo].join("\n"),"",T3n(t)].join("\n")}
 - 无输出风格：`You are an agent working with the user toward their goals, using your own judgment along the way.`
 - 有输出风格：`You are an interactive agent that helps users according to your "Output Style"...`
 - 安全声明：`IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges...`
-- Harness 说明里塞了四条行为准则：markdown 渲染、权限拒绝后不要原样重试、hook 输出当用户反馈、优先专用文件/搜索工具、独立工具调用可并行、代码引用写成 `path:line`。
+- Harness 说明包含四条行为准则：markdown 渲染、权限拒绝后不要原样重试、hook 输出当用户反馈、优先专用文件/搜索工具、独立工具调用可并行、代码引用写成 `path:line`。
 
 ### 2.3 42 类 system-reminder：运行时"重新定调"
 
@@ -210,7 +210,7 @@ subagents with plain control flow (loops, conditionals, fan-out) and typed inter
 
 关键设计：
 
-- 用户明确说"工作流"时**强制**用这个工具；提交脚本前必须先加载 `dynamic-workflows` 技能（否则拒绝）。
+- 需求明确要求“工作流”时**强制**使用该工具；提交脚本前必须先加载 `dynamic-workflows` 技能（否则拒绝）。
 - 脚本来源三选一：`script`/`saved`/`path`；改运行用 `AmendWorkflow` 或 `resume_from`。
 - **journal/replay**：脚本必须确定性，`InputHashMismatch` 直接报 `the script is not deterministic, so the journal cannot be replayed`；恢复时按 ask/actor/persona/seq/messageBoundary 对齐（`@12830100`）。
 - **类型化结果**：`submit_result` 按 schema 校验，失败返回逐路径差异 `${path}: expected ${expected}, got ${got}`，进入有限次 repair 循环，耗尽才 `ValidationFailed`；回合结束没提交先 nudge，再 `ResultNotSubmitted`（`@8061900`、`@12834000`）。
@@ -299,7 +299,7 @@ DSH 的上游设计并不弱，某些地方比 ZCode 更适合做产品：
 1. **渐进披露而不是一次性灌输**：12 个常驻工具 + 目录式 deferred 清单。模型不用在 40 个 schema 里挑，注意力留给了任务本身；这也是 ZCode 能不断加插件/工作流工具而上下文不爆炸的原因。
 2. **在需要的那一刻纠正行为**：`todo_reminder`（10 轮没更新就提醒）、plan mode 全量/简版交替、`silent_turn_reminder`（60s 没说话就催进度）、语言/输出风格变更即发。不是靠一段长 system prompt 要求模型"自觉"。
 3. **工具文案写成"防呆手册"**：Read 的"不要复读验证"、Edit 的"读后改/唯一匹配/剥掉行号前缀"、Bash 的"别用 cat/head，用 Read"、AskUserQuestion 的"只在真正需要用户决定时用"。这些直接压掉最常见的失败模式。
-4. **压缩是"对模型透明的"**：摘要 + 保留尾部 + 明确告诉模型"摘要没看过尾部，可能它说没发生的事其实已经发生"。这比单纯换个短上下文更能维持任务连续性。
+4. **压缩对模型透明**：摘要 + 保留尾部 + 明确告诉模型"摘要没看过尾部，可能它说未发生的事实际上已经发生"。这比单纯换个短上下文更能维持任务连续性。
 5. **可编排**：子代理并行、会话即工具、workflow 有类型化结果和修复循环——模型可以把"大任务"拆成可验证的小任务，而不是在一个上下文里硬扛。
 6. **模型/代理分层**：Explore 用便宜模型/低 effort，general-purpose 用强模型；provider 不支持 native tool search 就自动降级 local/off。能力与成本都随环境调整。
 
@@ -313,7 +313,7 @@ DSH 的上游设计并不弱，某些地方比 ZCode 更适合做产品：
 
 ## 5. 本机 DSH 的"隐性失分项"（补丁导致，不是上游设计）
 
-这几项会直接让 DSH 显得"没 ZCode 聪明"，而且都可以独立修复：
+这几项会直接影响 DSH 的模型表现，且均可独立修复：
 
 | 失分项 | 证据 | 影响 |
 |---|---|---|
@@ -324,7 +324,7 @@ DSH 的上游设计并不弱，某些地方比 ZCode 更适合做产品：
 | 模型可见文本里混入补丁注释 | `dsh-sandbox-policy/lib/index.js:87`、`dsh-permission-presets/lib/index.js:150`、`dsh-subagent/lib/index.js:364`、`cordis.patch.yml:337-351` | 模型会读到 `// [dsh-purge] ...` 这类噪声，直接降低指令理解质量 |
 | subagent 深度被抬到 10 | `dsh-tool-subagent/lib/index.js:314` | 递归委派成本/失控风险上升 |
 
-> 注：这些是**本机桌面发行构建**的补丁，不是 DSH 上游能力。2026-11-26 已核实移动端 runtime 树（`G:\dsh-runtime-build\runtime`）**不含任何 `dsh-purge` 标记**（全树 grep 命中 0）：`repeat-tool-reminder`、`compaction-tool-result-pruner`、system prompt `in-history`、审批/沙箱均为上游实现。也就是说，桌面版显得"笨"的那部分，在手机端并不存在；移动端只需补内容层（见 §6）。
+> 注：这些是**本机桌面发行构建**的补丁，不是 DSH 上游能力。2026-11-26 已核实移动端 runtime 树（`G:\dsh-runtime-build\runtime`）**不含任何 `dsh-purge` 标记**（全树 grep 命中 0）：`repeat-tool-reminder`、`compaction-tool-result-pruner`、system prompt `in-history`、审批/沙箱均为上游实现。也就是说，桌面版表现相对较弱的部分，在手机端并不存在；移动端只需补内容层（见 §6）。
 
 ---
 
