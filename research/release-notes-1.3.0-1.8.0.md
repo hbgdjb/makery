@@ -198,7 +198,7 @@
 
 ### 1.8.0 — MAKERY 更名
 
-- 应用名从 DSHM / DSH Mobile 更名为 **MAKERY**，定位「你的手机 Agent 创作间」。
+- 应用名从 DSHM / DSH Mobile 更名为 **MAKERY**；启动器、首页粒子字、About、抽屉页脚、通知与运行时文案统一。
 - 文档术语同步：公开文档统一使用「名称」表述。
 - 启动器 `MAKERY` / `MAKERY 特别版`；首页粒子字、About、抽屉页脚、通知渠道、运行时状态与错误文案统一；About 保留「基于 DSH 内核深度改造」与内核版本署名。
 - 包名 `com.dshmobile.dsh_mobile`（特别版 `.special`）与数据/会话目录不变；覆盖安装保留数据；构建产物前缀改为 `makery-*`。

@@ -10,21 +10,13 @@
 
 ## 0. 三句话版本
 
-**MAKERY 是把真实 DSH Host 装进 Android 单 APK 的手机 Agent 创作间。**
+**MAKERY 是一个 Android 单 APK 应用：内置本地 DSH Host（DSH `0.2.2-rc.1` / Node 24）与 Flutter 客户端。**
 
 它不是远程控制壳，不是 Termux/proot，也不是 WebView 套壳：手机里跑的是 DSH `0.2.2-rc.1` 原内核、Node 24、bash/git/rg/Python/pnpm、PTY、sharp/LibreOffice WASM，以及完整的 Cordis 插件体系；Flutter 只负责原生 UI，通过本机 `127.0.0.1` 的 `dsm/1` WebSocket 与 Host 通信。
 
-一句话卖点：
-
-> **装技能、写插件、换模型——把 Agent 做成你的样子。**
-
-产品副标：
-
-> **MAKERY · 你的手机 Agent 创作间**
-
 ---
 
-## 1. 定位
+## 1. 概述
 
 ### 1.1 它是什么
 
@@ -36,7 +28,7 @@
 | 工具链 | bash、git、ripgrep、Python、pnpm、node-pty、sharp WASM、LibreOffice WASM |
 | 扩展 | DSH 原生插件、技能（`SKILL.md`）、MCP（代码图谱）、Agent 预设、模型供应商 |
 | 当前产物 | 标准版 arm64/x64 APK 约 397 MB；源码包；特别版 arm64 约 294 MB（1.5.1，内置 Key，不公开） |
-| 本地模型 | **2026-11-28 暂时移除**：App 不再依赖 `dsh_model_runtime`，不启动 `LocalModelServer`、不注册 `dsh-local`、不暴露 18321 端点或本地纯聊天 preset；包保留，待体验完善后重新接入 |
+| 本地模型 | **2026-11-28 暂时移除**：App 不再依赖 `dsh_model_runtime`，不启动 `LocalModelServer`、不注册 `dsh-local`、不暴露 18321 端点或本地纯聊天 preset；包保留。当前 1.8.0 不包含；旧 1.6.1/2612 APK 仍含 |
 
 ### 1.2 它不是什么
 
@@ -46,7 +38,7 @@
 - **不是 WebView 套壳**。聊天、会话、插件中心、技能、模型、用量、学习模式都是 Flutter 原生页面；只有插件作者提供的 Web UI 才进 `DshWebActivity`。
 - **不是「另一个 DSH 客户端」**。它自己就是 Host：会话日志、Agent、工具执行、插件都在手机里。
 
-### 1.3 差异化
+### 1.3 实现方式
 
 | 对比对象 | 常见做法 | MAKERY 的做法 |
 |---|---|---|
@@ -55,12 +47,12 @@
 | WebView 套壳 | 把 DSH Web UI 包一层 | Flutter 原生 UI + 本机 `dsm/1` 协议；WebView 只用于插件自带页面 |
 | 其他 DSH 手机版 | 外部已有 dsh-Go、DSHBox、dsh-phone 等多种路线（远程/壳/轻量客户端各异） | 完整工具链 + 插件 + 技能 + CodeGraph + 原生会话管理 + 移动端安全改造 |
 
-### 1.4 适合谁
+### 1.4 适用场景
 
-- 想让初/中度 AI 用户也能「装技能、写插件、换模型」的人；
-- 需要 DSH 插件/技能/工作区/终端能力，但不想随身带电脑的人；
-- 接受侧载约 397 MB APK、愿意配置模型 Key 的人；
-- 需要把工作区放在 SD 卡/U 盘、或需要本机插件/技能/代码图谱的人。
+- 需要在本机运行 DSH Host，使用插件、技能、工作区与终端；
+- 需要在没有电脑的情况下执行本地 Agent 任务；
+- 接受侧载约 397 MB APK 并自行配置模型服务；
+- 需要将工作区放在 SD 卡/U 盘，或使用插件、技能、代码图谱。
 
 ---
 
@@ -260,11 +252,11 @@ repository root
 
 ### 4.2 名称与字标
 
-- 当前名称：**MAKERY**（全大写），副标「你的手机 Agent 创作间」；启动器 `MAKERY` / `MAKERY 特别版`。
-- 首页 hero 粒子字 `MAKERY`；顶部 Host 标签「本机 Agent」；副标题「把任务交给 Agent」；About「你的手机 Agent 创作间 · 基于 DSH 内核深度改造」+ 内核引擎 `DSH 0.2.2-rc.1`。
+- 当前名称：**MAKERY**（全大写）；启动器 `MAKERY` / `MAKERY 特别版`。
+- 首页 hero 粒子字 `MAKERY`；顶部 Host 标签「本机 Agent」；About「基于 DSH 内核深度改造」+ 内核引擎 `DSH 0.2.2-rc.1`。
 - 英文字标：Allo ROND 100，wght 500–600，tracking -2%；中文回退寒蝉全圆体 v3.0。
 - 包名 `com.dshmobile.dsh_mobile`（特别版 `.special`）、仓库名、数据/会话目录不变；覆盖安装保留数据；构建产物前缀改为 `makery-*`。
-- 历史：2026-11-20 曾定 DSHM（掌灯/本体/核舟被否决）；2026-12-01 更名 MAKERY，理由是产品已不是「DSH 的手机版」，而是让初/中度用户 DIY 自己 Agent 的平台。BASALT/MODU/TINKER 等为备选，未采用。
+- 历史：2026-11-20 曾定 DSHM（掌灯/本体/核舟被否决）；2026-12-01 产品名称改为 MAKERY，仅涉及显示层；BASALT/MODU/TINKER 等为备选，未采用。
 - 查重：App Store 无同名手机 Agent（仅 `Makery: Pattern Companion` 手工图样工具）；GitHub 104 个 makery 仓库中 AI 相关仅 ComfyUI 前端与 macOS 会话小应用；npm 为测试工厂/CMS 包；Google Play 本机网络超时未直接检索。未做商标/域名注册。
 
 ### 4.3 图标
@@ -384,13 +376,13 @@ repository root
 
 ### 8.1 30 秒版
 
-> MAKERY 是把真实 DSH Host 装进 Android 单 APK 的手机 Agent 创作间。手机里跑的不是一个聊天壳，而是完整的 DSH 内核：Node 24、bash/git/rg/Python/pnpm、PTY、sharp/LibreOffice WASM、Cordis 插件、技能、代码图谱。Flutter 只做原生 UI，通过本机回环和 Host 通信。默认不依赖电脑，远程模式关闭。当前版本 1.8.0，标准版 APK 约 397 MB，侧载使用；本地模型模块暂时移出，后续再接入。
+> MAKERY 是一个 Android 单 APK 应用：内置 DSH Host（DSH 0.2.2-rc.1 / Node 24）与 Flutter 客户端。手机端运行 Node 24、bash/git/rg/Python/pnpm、PTY、sharp/LibreOffice WASM、Cordis 插件、技能与代码图谱；Flutter 通过本机回环与 Host 通信。默认不依赖电脑，远程模式关闭。当前版本 1.8.0，标准版 APK 约 397 MB，侧载使用；本地模型模块暂时移出。
 
 ### 8.2 三句话版
 
 1. **真 Host，不是远程壳**：会话、Agent、工具、插件都在手机里跑。
 2. **单 APK，开箱即用**：自带运行时与工具链，首次启动自动解压、配对、拉起。
-3. **可创作，不止聊天**：装技能、写插件、换模型、调 UI，把 Agent 做成自己的样子。
+3. **扩展能力**：插件、技能、模型服务、代码图谱、学习模式。
 
 ### 8.3 关键数字
 
@@ -417,7 +409,7 @@ repository root
 - **「把 44 个工具说明书藏起来 20 个」**：模型先看 24 个常驻工具 + 一份目录，需要时再 `tool_search` 加载；移动端上下文更贵，收益更明显。
 - **「信任边界审计」**：静态审计发现「只读约束不了 bash」「Key 在 Agent 可读路径且可外发」，1.7.1 用 fail-closed、Keystore、denylist、web_fetch 审批把 P0 全部关掉。
 - **「Key 不是显示已保存就能用」**：`.credentials.yaml` 优先于启动 env，切供应商时会带上一家旧 Key；1.7.4 用重启清托管值 + 启动对账 + 槽位状态键把 401 修掉。
-- **「从 DSHM 到 MAKERY」**：产品不再是「DSH 的手机版」，而是给初/中度用户的 Agent 创作平台；只改名称层，包名和数据不动，覆盖安装保留一切。
+- **「从 DSHM 到 MAKERY」**：2026-12-01 产品名称从 DSHM / DSH Mobile 改为 MAKERY；仅显示层变更，包名、数据与会话目录不变，覆盖安装保留数据。
 
 ### 8.5 FAQ
 
@@ -425,7 +417,7 @@ repository root
 A：不是。MAKERY 是个人/小范围项目，使用 DSH `0.2.2-rc.1` 内核并做了移动端改造；对外写「基于 DSH 内核深度改造」，不要写「官方版」。
 
 **Q：为什么叫 MAKERY？**
-A：maker + -y，「口袋里的 Agent 造物间」；对应「装技能、写插件、换模型——把 Agent 做成你的样子」。2026-12-01 从 DSHM 更名，包名/数据目录不变。
+A：MAKERY 是 2026-12-01 从 DSHM / DSH Mobile 更改的产品名称；更名仅涉及显示层，包名 `com.dshmobile.dsh_mobile` 与数据/会话目录保持不变。
 
 **Q：需要电脑吗？需要 root / Termux 吗？**
 A：本机模式不需要电脑，也不需要 root/Termux；单 APK 自带运行时与工具链。远程模式保留但当前关闭。

@@ -1,8 +1,8 @@
 # MAKERY
 
-**你的手机 Agent 创作间。**
+MAKERY 是一个 Android 单 APK 应用：Flutter 客户端通过本机回环连接内置的 DSH Host（DSH `0.2.2-rc.1` / Node 24），默认只在本机 `127.0.0.1` 上运行，不依赖电脑。
 
-MAKERY 把完整的 Agent 运行时装进 Android 单 APK：Flutter 原生 UI、手机本地 DSH Host、完整工具链与插件/技能生态。初/中度用户可以直接装技能、写插件、换模型，把 Agent 做成自己的样子。应用基于 DSH `0.2.2-rc.1` 深度改造，默认只在本机 `127.0.0.1` 上运行，不依赖电脑。
+仓库包含应用源码（Flutter / Kotlin / TypeScript 网关）、`dsm/1` 协议、构建工具与工程文档；应用支持插件、技能、模型服务、代码图谱与学习模式。
 
 > 当前源码基线：App `1.8.0` / build `2026120108` / gateway `0.1.54` / runtime `dsh-0.2.2-rc.1-android-96`。
 > 这不是 DeepSeek / DSH 官方仓库；这是个人/小范围项目，基于 DSH 内核做移动端改造。

@@ -8,7 +8,7 @@
 
 | 主题 | 文档 |
 |---|---|
-| 项目定位、能力、架构、设计与版本历程 | [Project Introduction](project-introduction.md) |
+| 项目概述、能力、架构、设计与版本历程 | [Project Introduction](project-introduction.md) |
 | 1.3.0 → 1.8.0 版本更新摘要 | [Release Notes](release-notes-1.3.0-1.8.0.md) |
 | 会话工作区、置顶归档与 HTML 预览 | [Session Management & HTML Preview](case-studies/session-management-and-html-preview.md) |
 | 官方实验性 bundle 在 Android 上的能力边界 | [Experimental Plugins on Android](case-studies/experimental-plugins-android.md) |
@@ -86,7 +86,7 @@
 | 字体与许可 | `design/assets/` | 字体文件、OFL 许可与 `NOTICE.md` |
 
 名称规范：
-- 产品名 **MAKERY**，副标“你的手机 Agent 创作间”；启动器 `MAKERY` / `MAKERY 特别版`。
+- 产品名 **MAKERY**；启动器 `MAKERY` / `MAKERY 特别版`。
 - 英文字标 Allo ROND 100，wght 500–600，tracking -2%；中文回退寒蝉全圆体 v3.0。
 - 图标为环+核：108dp 画布，环外径 62dp、线宽 4.4dp、核 22dp、单个 32° 缺口位于右上 45°；黑白双色，无灰阶。
 - 小尺寸使用断环+实心核；≥96px 使用粒子标；24px 通知图标单独加粗、无缺口。

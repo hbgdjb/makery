@@ -4,7 +4,7 @@
 
 ## 内容
 
-- [`project-introduction.md`](project-introduction.md) — 项目定位、功能地图、架构、设计语言、版本历程、限制与引用素材。
+- [`project-introduction.md`](project-introduction.md) — 项目概述、功能地图、架构、设计语言、版本历程、限制与引用素材。
 - [`topic-index.md`](topic-index.md) — 按问题索引全部工程文档。
 - [`release-notes-1.3.0-1.8.0.md`](release-notes-1.3.0-1.8.0.md) — 1.3.0 → 1.8.0 版本更新摘要。
 - `case-studies/` — 六个技术专题：
