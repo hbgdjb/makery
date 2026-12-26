@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-MAKERY 的源代码采用 MIT License（见 `LICENSE`）。仓库和构建产物中包含或依赖的第三方组件保留各自许可证；本文件只做索引，不替代上游许可证文本。
+MAKERY 的源代码采用 MITNC-1.1（MIT + No Capture License，见 `LICENSE`）。仓库和构建产物中包含或依赖的第三方组件保留各自许可证；本文件只做索引，不替代上游许可证文本。
 
 | 组件 | 用途 | 许可证 / 说明 |
 |---|---|---|

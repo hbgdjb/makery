@@ -129,7 +129,7 @@ DshRuntimeService
 
 ## 许可
 
-- 本仓库代码采用 MIT License；见 [`LICENSE`](LICENSE)。
+- 本仓库代码采用 MITNC-1.1（MIT + No Capture License）；见 [`LICENSE`](LICENSE)。
 - DSH 上游、Flutter、Allo/寒蝉字体、KaTeX、CodeGraph、llama.cpp 等第三方组件保留各自许可证；见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 - `research/design/` 下的字体为 SIL OFL 1.1，许可见同目录 `assets/licenses/`。
 
